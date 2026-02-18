@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VD-rapport Oktober 2025 - GK Restauranger AB</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #E8C547;
+            --gold-dark: #B8941F;
+            --black: #1a1a1a;
+            --gray-dark: #2d2d2d;
+            --gray: #666;
+            --gray-light: #f0f0f0;
+            --green: #2E7D32;
+            --green-light: #E8F5E9;
+            --red: #C62828;
+            --red-light: #FFEBEE;
+            --orange: #E65100;
+            --orange-light: #FFF3E0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.7;
+            color: var(--black);
+            background: #fafafa;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5); }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--gray-dark) 100%);
+            color: white;
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+            animation: shimmer 3s ease-in-out infinite;
+            background-size: 200% 100%;
+        }
+        .hero-logo {
+            width: 120px; height: auto;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .hero .report-type {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+        .hero .period {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+        }
+        .hero-meta-item { text-align: center; }
+        .hero-meta-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            margin-bottom: 4px;
+        }
+        .hero-meta-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gold-light);
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-bar {
+            background: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-bottom: 2px solid var(--gold);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-inner::-webkit-scrollbar { display: none; }
+        .nav-link {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray);
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: white;
+        }
+
+        /* ===== CONTAINER & SECTIONS ===== */
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .section {
+            background: white;
+            margin: 40px 0;
+            padding: 60px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--gold);
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--gray-light);
+        }
+        .section-number {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: white;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            animation: pulseGold 2s ease-in-out infinite;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+        .section-title .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* ===== KPI HERO CARDS ===== */
+        .kpi-hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .kpi-hero-card {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            padding: 25px 20px;
+            border-radius: 8px;
+            border-top: 4px solid var(--gold);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .kpi-hero-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+        }
+        .kpi-hero-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .kpi-hero-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 1.2;
+        }
+        .kpi-hero-compare {
+            font-size: 0.85rem;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        .kpi-positive { color: var(--green); }
+        .kpi-negative { color: var(--red); }
+        .kpi-neutral { color: var(--gray); }
+
+        /* ===== CONTENT ===== */
+        .content-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #444;
+            margin: 20px 0;
+        }
+        .content-text p { margin-bottom: 16px; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--gray-dark) 0%, var(--black) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-top: 4px solid var(--gold);
+        }
+        .highlight-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--gold-light);
+        }
+        .highlight-box p, .highlight-box li {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+        }
+        .highlight-box ul { list-style: none; }
+        .highlight-box li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .highlight-box li:before {
+            content: "\2192";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .goal-box {
+            background: linear-gradient(135deg, #fffbf0 0%, #fff8e1 100%);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid var(--gold);
+        }
+        .goal-box h3 {
+            color: var(--black);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .goal-box p, .goal-box li {
+            color: #444;
+            line-height: 1.8;
+        }
+        .goal-box ul { list-style: none; }
+        .goal-box li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .goal-box li:before {
+            content: "\2192";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* ===== KEY POINTS ===== */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .key-point {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+        .key-point:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+        }
+        .key-point h4 {
+            color: var(--black);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .key-point p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .key-point.challenge { border-left-color: var(--orange); }
+        .key-point.success { border-left-color: var(--green); }
+
+        /* ===== DATA TABLE ===== */
+        .data-table-wrapper {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .data-table thead th {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: white;
+            padding: 14px 18px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .data-table thead th:first-child { text-align: left; }
+        .data-table tbody td {
+            padding: 12px 18px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s ease;
+        }
+        .data-table tbody td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: var(--black);
+        }
+        .data-table tbody tr:nth-child(even) { background: #fafafa; }
+        .data-table tbody tr:hover { background: #fff8e1; }
+        .data-table tbody tr.total-row td {
+            font-weight: 700;
+            border-top: 2px solid var(--gold);
+            background: linear-gradient(135deg, #fffbf0 0%, #fff8e1 100%);
+        }
+        .trend-up { color: var(--green); font-weight: 600; }
+        .trend-down { color: var(--red); font-weight: 600; }
+
+        /* ===== PERSONNEL CARDS ===== */
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .personnel-card {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+        .personnel-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+        }
+        .personnel-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .personnel-card .label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SUB HEADINGS ===== */
+        .sub-heading {
+            font-size: 1.4rem;
+            color: var(--black);
+            margin: 35px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        /* ===== STATUS BADGES ===== */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-good { background: var(--green-light); color: var(--green); }
+        .status-warning { background: var(--orange-light); color: var(--orange); }
+        .status-alert { background: var(--red-light); color: var(--red); }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-container { margin: 20px 0; }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .progress-bar {
+            height: 12px;
+            background: var(--gray-light);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1.5s ease-out;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+        }
+
+        /* ===== TWO COLUMNS ===== */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        /* ===== QUOTE ===== */
+        .vd-quote {
+            border-left: 4px solid var(--gold);
+            padding: 20px 25px;
+            margin: 25px 0;
+            background: linear-gradient(135deg, #fffbf0 0%, #fff8e1 100%);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, var(--black) 0%, var(--gray-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 60px;
+            border-top: 4px solid var(--gold);
+        }
+        .footer-logo {
+            width: 100px; height: auto;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+        }
+        .footer h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--gold-light);
+        }
+        .footer p { opacity: 0.8; font-size: 1rem; }
+        .footer .confidential {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 0.85rem;
+            opacity: 0.5;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section { padding: 40px 20px; }
+            .section-title h2 { font-size: 1.8rem; }
+            .two-column { grid-template-columns: 1fr; }
+            .hero-meta { gap: 20px; }
+            .kpi-hero-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-link { font-size: 0.75rem; padding: 6px 12px; }
+        }
+
+        @media print {
+            .nav-bar { display: none; }
+            .section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+            .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+        <img src="https://raw.githubusercontent.com/nordsym/pitchdecks/refs/heads/main/guldkant-assets/Guldkant%20logga.svg" alt="Guldkant" class="hero-logo">
+        <h1>VD-rapport</h1>
+        <div class="report-type">Styrelseunderlag</div>
+        <div class="period">Period: Januari &#8211; Oktober 2025</div>
+        <div class="hero-meta">
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">Datum</div>
+                <div class="hero-meta-value">2025-10-28</div>
+            </div>
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">F&#246;rfattare</div>
+                <div class="hero-meta-value">Erik Hemmingsson, VD</div>
+            </div>
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">Styrelseordf&#246;rande</div>
+                <div class="hero-meta-value">Anna Blom</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <div class="nav-bar">
+        <div class="nav-inner">
+            <a href="#sammanfattning" class="nav-link">Sammanfattning</a>
+            <a href="#handelser" class="nav-link">H&#228;ndelser</a>
+            <a href="#gaster" class="nav-link">G&#228;stupplevelser</a>
+            <a href="#resultat" class="nav-link">Resultat &amp; Nyckeltal</a>
+            <a href="#enheter" class="nav-link">Enheter</a>
+            <a href="#personal" class="nav-link">Personal</a>
+            <a href="#kvalitet" class="nav-link">Kvalitet</a>
+            <a href="#affarsplan" class="nav-link">Aff&#228;rsplan</a>
+            <a href="#framtid" class="nav-link">Framtidsfr&#229;gor</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ===== 1. SAMMANFATTNING ===== -->
+        <div class="section animate-on-scroll" id="sammanfattning">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <div class="section-title">
+                    <h2>Sammanfattning av perioden</h2>
+                    <div class="subtitle">Guldkants 14:e s&#228;song i V&#228;stervik</div>
+                </div>
+            </div>
+
+            <div class="kpi-hero-grid">
+                <div class="kpi-hero-card animate-on-scroll stagger-1">
+                    <div class="kpi-hero-label">Oms&#228;ttning koncern</div>
+                    <div class="kpi-hero-value">39 559 tkr</div>
+                    <div class="kpi-hero-compare kpi-negative">&#8722;11,1% vs 2024</div>
+                </div>
+                <div class="kpi-hero-card animate-on-scroll stagger-2">
+                    <div class="kpi-hero-label">R&#246;relseresultat</div>
+                    <div class="kpi-hero-value">3 890 tkr</div>
+                    <div class="kpi-hero-compare kpi-positive">+103% vs 2024</div>
+                </div>
+                <div class="kpi-hero-card animate-on-scroll stagger-3">
+                    <div class="kpi-hero-label">R&#246;relsemarginal</div>
+                    <div class="kpi-hero-value">9,8%</div>
+                    <div class="kpi-hero-compare kpi-positive">+5,5 pp vs 2024</div>
+                </div>
+                <div class="kpi-hero-card animate-on-scroll stagger-4">
+                    <div class="kpi-hero-label">2024 marginal</div>
+                    <div class="kpi-hero-value">4,3%</div>
+                    <div class="kpi-hero-compare kpi-neutral">1 916 tkr resultat</div>
+                </div>
+            </div>
+
+            <div class="content-text">
+                <p>Guldkant har nu gjort sin 14:e sommars&#228;song i lokalerna i V&#228;stervik och Vimmerby den fj&#228;rde. I den nuvarande formen har GK Restauranger gjort sin tredje s&#228;song med GK Resort ig&#229;ng. F&#246;r f&#246;rsta g&#229;ngen p&#229; m&#229;nga &#229;r har vi gjort en sommar utan GK Deli.</p>
+                <p>Det har varit en s&#228;song som pr&#228;glats av ett omv&#228;rldsl&#228;ge med h&#246;jda matpriser &#8211; b&#229;de f&#246;r konsumenter och f&#246;r branschen. Trots l&#228;gre oms&#228;ttning &#228;n f&#246;reg&#229;ende &#229;r har vi lyckats mer &#228;n f&#246;rdubbla v&#229;rt r&#246;relseresultat, fr&#229;n 1 916 tkr till 3 890 tkr. Det &#228;r ett h&#229;rt och gediget arbete som gjort detta.</p>
+            </div>
+
+            <div class="vd-quote">
+                &#8220;Att kunna erbjuda s&#229; m&#229;nga personer jobb och kanske framf&#246;rallt s&#229; m&#229;nga ungdomar sitt allra f&#246;rsta jobb &#228;r en fantastisk del av att driva GK Restauranger. Vi l&#228;r dem inte bara ett jobb &#8211; vi l&#228;r dem faktiskt hur det &#228;r att jobba &#246;verhuvudtaget.&#8221;
+            </div>
+        </div>
+
+        <!-- ===== 2. VIKTIGASTE HÄNDELSERNA ===== -->
+        <div class="section animate-on-scroll" id="handelser">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <div class="section-title">
+                    <h2>Viktigaste h&#228;ndelserna</h2>
+                    <div class="subtitle">Framg&#229;ngar, utmaningar och p&#229;g&#229;ende projekt</div>
+                </div>
+            </div>
+
+            <div class="two-column">
+                <div>
+                    <h3 class="sub-heading">&#10003; Framg&#229;ngar</h3>
+                    <div class="key-points" style="grid-template-columns: 1fr;">
+                        <div class="key-point success animate-on-scroll stagger-1">
+                            <h4>S&#228;rskiljning av verksamheterna</h4>
+                            <p>F&#246;rs&#246;ket att h&#229;lla is&#228;r verksamheterna och f&#246;rst&#229; hur de fungerar var f&#246;r sig. I avsaknad av Delin blev GK VVIK l&#228;ttare att f&#246;rst&#229; siffrorna p&#229;.</p>
+                        </div>
+                        <div class="key-point success animate-on-scroll stagger-2">
+                            <h4>Nytt f&#246;rs&#228;ljningsst&#228;lle GK Resort</h4>
+                            <p>Ett helt nytt f&#246;rs&#228;ljningsst&#228;lle vid Medi byggdes, &#246;ppet ut mot stranden med burgare och drycker.</p>
+                        </div>
+                        <div class="key-point success animate-on-scroll stagger-3">
+                            <h4>Henrik Hemmingsson del&#228;gare i VBY</h4>
+                            <p>GK VBY blev Henriks st&#228;lle, d&#229; han i b&#246;rjan av s&#228;songen blev klar som del&#228;gare. V&#228;lkommen Henrik!</p>
+                        </div>
+                        <div class="key-point success animate-on-scroll stagger-4">
+                            <h4>Navigator Scaleup</h4>
+                            <p>Uppstartsm&#246;te med Thomas Eriksson p&#229; VFAB ang&#229;ende att ansluta oss till programmet &#8220;Navigator Scaleup&#8221;.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="sub-heading">&#9888; Utmaningar</h3>
+                    <div class="key-points" style="grid-template-columns: 1fr;">
+                        <div class="key-point challenge animate-on-scroll stagger-1">
+                            <h4>Personalhantering GK VVIK</h4>
+                            <p>Sommars&#228;songen pr&#228;glades av ov&#228;ntade h&#228;ndelser och personalutmaningar. VVIK har haft stor personaloms&#228;ttning och svajar bet&#228;nkligt i kostnader.</p>
+                        </div>
+                        <div class="key-point challenge animate-on-scroll stagger-2">
+                            <h4>Kvalitetsfluktuationer</h4>
+                            <p>Sv&#229;righeter att h&#229;lla j&#228;mn kvalitet p&#229; alla st&#228;llen, s&#228;rskilt GK VVIK har haft sv&#228;ngningar. Catering har &#228;ven inneburit leveransproblem.</p>
+                        </div>
+                        <div class="key-point challenge animate-on-scroll stagger-3">
+                            <h4>Oms&#228;ttningstapp koncernbrett</h4>
+                            <p>&#8722;11% i oms&#228;ttning j&#228;mf&#246;rt med f&#246;reg&#229;ende &#229;r. G&#228;sterna spenderar mindre per bes&#246;k. En branschomfattande trend kopplad till omv&#228;rldsekonomin.</p>
+                        </div>
+                        <div class="key-point challenge animate-on-scroll stagger-4">
+                            <h4>Budget&#246;verskridande VVIK</h4>
+                            <p>F&#246;rsta budgeten var f&#246;r optimistisk. Reviderad i februari men inte n&#229;dd. Personalkostnaden &#228;r det st&#246;rsta orosmolnet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-heading" style="margin-top: 40px;">P&#229;g&#229;ende projekt</h3>
+            <div class="key-points">
+                <div class="key-point animate-on-scroll stagger-1">
+                    <h4>&#127942; Back to Glory</h4>
+                    <p>Initiativ f&#246;r sammanh&#229;llning och meningsfullhet i personalgruppen.</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-2">
+                    <h4>&#129302; AI-genererade offerter</h4>
+                    <p>N&#228;sta steg i v&#229;r AI-utveckling f&#246;r GK Restauranger.</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-3">
+                    <h4>&#127869; Catering VBY</h4>
+                    <p>VBY bygger upp sin egen del av cateringverksamheten med &#246;kat samarbete med VVIK.</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-4">
+                    <h4>&#9968; S&#228;len vinters&#228;song</h4>
+                    <p>Slipas till inf&#246;r s&#228;songen &#8211; b&#229;de utbud och utseende. Rullande n&#228;rvaro av del&#228;gare.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 3. GÄSTUPPLEVELSER ===== -->
+        <div class="section animate-on-scroll" id="gaster">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <div class="section-title">
+                    <h2>G&#228;stupplevelser &amp; g&#228;stbeteenden</h2>
+                    <div class="subtitle">Vad g&#228;sterna upplever och hur de spenderar</div>
+                </div>
+            </div>
+
+            <div class="content-text">
+                <p>M&#229;nga g&#228;ster har varit n&#246;jda med v&#229;r leverans den g&#229;ngna s&#228;songen och det finns m&#229;nga bra recensioner att l&#228;sa. Det har dock ocks&#229; funnits sv&#229;righeter med att h&#229;lla den j&#228;mna kvalitet vi vill ha p&#229; alla st&#228;llen.</p>
+            </div>
+
+            <div class="key-points">
+                <div class="key-point animate-on-scroll stagger-1">
+                    <h4>GK VVIK</h4>
+                    <p>G&#228;sterna spenderar mindre per person. F&#228;rre f&#246;rr&#228;tter och desserter s&#228;ljs. En del sv&#228;ngningar i kvalitet under s&#228;songen.</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-2">
+                    <h4>GK VBY</h4>
+                    <p>J&#228;mnare performance som gett bra utfall. Stabil kvalitetsleverans rapporteras.</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-3">
+                    <h4>GK Resort</h4>
+                    <p>F&#228;rre inbokade g&#228;ster som ocks&#229; spenderat mindre. Betydligt mindre negativ feedback efter att frukosten och barnbuff&#233;n togs bort.</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-4">
+                    <h4>Catering</h4>
+                    <p>Vid n&#229;gra tillf&#228;llen sv&#229;rt med leveransen, kompensation kr&#228;vdes. Organisationen kring catering beh&#246;ver bli tydligare.</p>
+                </div>
+            </div>
+
+            <div class="goal-box animate-on-scroll">
+                <h3>Omv&#228;rldsanalys</h3>
+                <p>Oms&#228;ttningsminskningarna ses &#246;verallt i branschen och vi &#228;r inget undantag. Flera branschkollegor vittnar om samma trender med g&#228;ster som spenderar mindre. Fr&#229;gan &#228;r vad vi sj&#228;lva kan g&#246;ra f&#246;r att jobba med eller mot dem.</p>
+            </div>
+        </div>
+
+        <!-- ===== 4. RESULTAT & NYCKELTAL ===== -->
+        <div class="section animate-on-scroll" id="resultat">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <div class="section-title">
+                    <h2>Resultat &amp; nyckeltal</h2>
+                    <div class="subtitle">Ekonomisk &#246;versikt jan&#8211;okt 2025 vs 2024</div>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">Koncern&#246;versikt</h3>
+
+            <div class="data-table-wrapper animate-on-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>GK Koncern</th>
+                            <th>2025</th>
+                            <th>2024</th>
+                            <th>F&#246;r&#228;ndring</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Oms&#228;ttning (tkr)</td>
+                            <td>39 559</td>
+                            <td>44 522</td>
+                            <td class="trend-down">&#8722;11,1%</td>
+                        </tr>
+                        <tr>
+                            <td>R&#246;relseresultat (tkr)</td>
+                            <td>3 890</td>
+                            <td>1 916</td>
+                            <td class="trend-up">+103%</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>R&#246;relsemarginal</td>
+                            <td><strong>9,82%</strong></td>
+                            <td><strong>4,30%</strong></td>
+                            <td class="trend-up"><strong>+5,52 pp</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-heading">Nyckeltal per enhet</h3>
+
+            <div class="data-table-wrapper animate-on-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Enhet</th>
+                            <th>Oms. 2025 (tkr)</th>
+                            <th>Oms. 2024 (tkr)</th>
+                            <th>Diff</th>
+                            <th>Personal %</th>
+                            <th>R&#229;vara %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GK VVIK</td>
+                            <td>17 613</td>
+                            <td>20 859</td>
+                            <td class="trend-down">&#8722;15,6%</td>
+                            <td class="trend-down">44,2%</td>
+                            <td>36,9%</td>
+                        </tr>
+                        <tr>
+                            <td>GK VBY</td>
+                            <td>7 282</td>
+                            <td>7 459</td>
+                            <td class="trend-down">&#8722;2,4%</td>
+                            <td>39,8%</td>
+                            <td>32,7%</td>
+                        </tr>
+                        <tr>
+                            <td>GK Resort</td>
+                            <td>7 510</td>
+                            <td>8 019</td>
+                            <td class="trend-down">&#8722;6,3%</td>
+                            <td class="trend-up">23,6%</td>
+                            <td class="trend-up">32,1%</td>
+                        </tr>
+                        <tr>
+                            <td>GK S&#228;len</td>
+                            <td>7 154</td>
+                            <td>8 185</td>
+                            <td class="trend-down">&#8722;12,6%</td>
+                            <td>34,2%</td>
+                            <td class="trend-up">26,1%</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Totalt koncern</strong></td>
+                            <td><strong>39 559</strong></td>
+                            <td><strong>44 522</strong></td>
+                            <td class="trend-down"><strong>&#8722;11,1%</strong></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-heading">Budget vs Utfall &#8211; Jan till Augusti</h3>
+
+            <div class="data-table-wrapper animate-on-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Enhet</th>
+                            <th>Budget Oms.</th>
+                            <th>Utfall Oms.</th>
+                            <th>Budget Res.</th>
+                            <th>Utfall Res.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GK VVIK</td>
+                            <td>18 900</td>
+                            <td class="trend-down">17 613</td>
+                            <td>2 083</td>
+                            <td class="trend-down">&#8722;369</td>
+                        </tr>
+                        <tr>
+                            <td>GK VBY</td>
+                            <td>7 137</td>
+                            <td class="trend-up">7 282</td>
+                            <td>845</td>
+                            <td>676</td>
+                        </tr>
+                        <tr>
+                            <td>GK Resort</td>
+                            <td>9 400</td>
+                            <td class="trend-down">7 510</td>
+                            <td>1 600</td>
+                            <td class="trend-up">2 842</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-heading">Kommentarer kring avvikelser</h3>
+            <div class="content-text">
+                <p>Fokusomr&#229;det f&#246;r 2025 har varit att f&#229; ett b&#228;ttre grepp om ekonomin och att se &#246;ver v&#229;rt styrsystem. Vi har en resa att g&#246;ra och den har b&#246;rjat lite med tv&#229; steg fram och ett tillbaka. Det finns stora variationer mot budget och v&#229;r uppf&#246;ljning har haft brister.</p>
+                <p>GK VVIK svajar bet&#228;nkligt med alla kostnader, framf&#246;rallt personal. Den f&#246;rsta budgeten var f&#246;r optimistisk och reviderades i februari, men inte heller den har n&#229;tts.</p>
+                <p>GK Resort &#228;r en ljuspunkt med ett resultat p&#229; 2 842 tkr mot budgetens 1 600 tkr &#8211; en &#246;verprestation p&#229; 78% trots l&#228;gre oms&#228;ttning. L&#246;nerna har &#246;kat med 7% de senaste tv&#229; &#229;ren och den kostnaden har vi inte fullt ut f&#229;tt tillbaka via oms&#228;ttningen.</p>
+            </div>
+
+            <h3 class="sub-heading">Prognos hel&#229;r</h3>
+            <div class="highlight-box animate-on-scroll">
+                <h3>Hel&#229;rsprognos 2025</h3>
+                <p>Utfallet ser just nu ut att bli mycket b&#228;ttre f&#246;r 2025 &#228;n f&#246;r 2024. R&#246;relsemarginalen har g&#229;tt fr&#229;n 4,3% till 9,8% trots l&#228;gre oms&#228;ttning. Att vi har ig&#229;ng en budget f&#246;r 2026 nu i oktober &#228;r ett f&#246;rsta steg mot att jobba p&#229; ett annat s&#228;tt med siffrorna. Vi beh&#246;ver sedan bli b&#228;ttre p&#229; att f&#246;lja upp och ha &#229;terkommande m&#246;ten och diskussioner kring den.</p>
+            </div>
+        </div>
+
+        <!-- ===== 5. OMSÄTTNING PER ENHET ===== -->
+        <div class="section animate-on-scroll" id="enheter">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <div class="section-title">
+                    <h2>Oms&#228;ttning per enhet</h2>
+                    <div class="subtitle">Enheternas individuella utveckling och resultat</div>
+                </div>
+            </div>
+
+            <div class="kpi-hero-grid">
+                <div class="kpi-hero-card animate-on-scroll stagger-1">
+                    <div class="kpi-hero-label">GK VVIK</div>
+                    <div class="kpi-hero-value">17 613</div>
+                    <div class="kpi-hero-compare kpi-negative">&#8722;15,6% | Res: &#8722;369 tkr</div>
+                </div>
+                <div class="kpi-hero-card animate-on-scroll stagger-2">
+                    <div class="kpi-hero-label">GK VBY</div>
+                    <div class="kpi-hero-value">7 282</div>
+                    <div class="kpi-hero-compare kpi-positive">&#8722;2,4% | Res: 676 tkr</div>
+                </div>
+                <div class="kpi-hero-card animate-on-scroll stagger-3">
+                    <div class="kpi-hero-label">GK Resort</div>
+                    <div class="kpi-hero-value">7 510</div>
+                    <div class="kpi-hero-compare kpi-positive">Res: 2 842 tkr &#9733;</div>
+                </div>
+                <div class="kpi-hero-card animate-on-scroll stagger-4">
+                    <div class="kpi-hero-label">GK S&#228;len</div>
+                    <div class="kpi-hero-value">7 154</div>
+                    <div class="kpi-hero-compare kpi-negative">&#8722;12,6% | Res: 741 tkr</div>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">Kommentarer per enhet</h3>
+            <div class="key-points">
+                <div class="key-point challenge animate-on-scroll stagger-1">
+                    <h4>GK VVIK <span class="status-badge status-alert">Kr&#228;ver &#229;tg&#228;rd</span></h4>
+                    <p>St&#246;rsta oms&#228;ttningstappet (&#8722;15,6%) och negativt resultat (&#8722;369 tkr). Personalkostnad p&#229; 44,2% &#228;r f&#246;r h&#246;g. Stort arbete kr&#228;vs med kostnader framf&#246;rallt vad g&#228;ller personal.</p>
+                </div>
+                <div class="key-point success animate-on-scroll stagger-2">
+                    <h4>GK VBY <span class="status-badge status-good">Stabil</span></h4>
+                    <p>Minst oms&#228;ttningstapp (&#8722;2,4%). Positivt resultat. Har en stor del samma personal sedan l&#229;ng tid &#8211; de vet vart de &#228;r, vad de g&#246;r och vilka de f&#246;rv&#228;ntas vara.</p>
+                </div>
+                <div class="key-point success animate-on-scroll stagger-3">
+                    <h4>GK Resort <span class="status-badge status-good">Stj&#228;rnan</span></h4>
+                    <p>Resultat p&#229; 2 842 tkr mot budgetens 1 600 tkr. L&#229;g personalkostnad (23,6%) och stark marginal p&#229; 37,9%. Positiva effekter av att avsluta frukost och barnbuff&#233;.</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-4">
+                    <h4>GK S&#228;len <span class="status-badge status-warning">Bevakning</span></h4>
+                    <p>Oms&#228;ttningstapp p&#229; &#8722;12,6%. Platsansvariga anst&#228;llda i V&#228;stervik under sommaren f&#246;r &#229;retruntarbete. Slipas till inf&#246;r kommande vinters&#228;song.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 6. PERSONAL ===== -->
+        <div class="section animate-on-scroll" id="personal">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <div class="section-title">
+                    <h2>Personal</h2>
+                    <div class="subtitle">Bemanningsl&#228;ge, personaloms&#228;ttning och reflektioner</div>
+                </div>
+            </div>
+
+            <div class="content-text">
+                <p>Intressanta nyrekryteringar och f&#246;rflyttningar har gjorts som gett positiv energi. Att ber&#228;tta tidigt om &#8220;nytt&#8221; ansvar p&#229; ett annat st&#228;lle g&#246;r att personal t&#228;nder till p&#229; sitt nuvarande jobb. Under perioden har en del personer slutat, och det har i de flesta fall gett positiva effekter.</p>
+            </div>
+
+            <h3 class="sub-heading">Personaloms&#228;ttning per enhet</h3>
+
+            <div class="key-points">
+                <div class="key-point challenge animate-on-scroll stagger-1">
+                    <h4>VVIK <span class="status-badge status-alert">H&#246;g oms&#228;ttning</span></h4>
+                    <p>En del personal har slutat de senaste &#229;ren. Kvar i k&#246;ket finns en liten grupp. &#196;r det dessa som kan f&#246;rverkliga v&#229;ra planer och dr&#246;mmar f&#246;r GK? Vi beh&#246;ver gemensamt ta en funderare kring detta.</p>
+                </div>
+                <div class="key-point success animate-on-scroll stagger-2">
+                    <h4>VBY <span class="status-badge status-good">Stabil</span></h4>
+                    <p>Stor del samma personal sedan l&#229;ng tid, flera med sedan starten. Dessa &#228;r v&#229;ra st&#246;rsta tillg&#229;ngar och kan vara anledningen till att VBY g&#229;r b&#228;ttre &#228;n tidigare &#229;r.</p>
+                </div>
+                <div class="key-point success animate-on-scroll stagger-3">
+                    <h4>S&#228;len <span class="status-badge status-good">Positivt</span></h4>
+                    <p>Lyckats beh&#229;lla en hel del folk sedan f&#246;rra &#229;ret och alla tre s&#228;songer. Det borgar f&#246;r bra kultur och personalpolitik &#8211; &#8220;VBY-metoden&#8221;.</p>
+                </div>
+            </div>
+
+            <div class="goal-box animate-on-scroll">
+                <h3>Reflektioner</h3>
+                <p>V&#229;rt s&#228;tt att byta fram och tillbaka mellan vilka del&#228;gare som &#228;r ansvariga f&#246;r de olika st&#228;llena kan utv&#228;rderas. Hur l&#228;nge ska ett s&#229;dant mandat g&#228;lla? Vem &#228;r ansvarig f&#246;r GK VVIK p&#229; l&#229;ng sikt blir en kn&#228;ckfr&#229;ga.</p>
+                <p style="margin-top: 12px;">Rekrytering inf&#246;r s&#228;songerna beh&#246;ver g&#246;ras tidigare och vi beh&#246;ver en policy f&#246;r vad vi f&#246;rv&#228;ntar oss. Det beh&#246;vs regler kring bakgrund och vi beh&#246;ver bli b&#228;ttre p&#229; att ta referenser.</p>
+            </div>
+        </div>
+
+        <!-- ===== 7. KVALITET ===== -->
+        <div class="section animate-on-scroll" id="kvalitet">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <div class="section-title">
+                    <h2>Kvalitet, regelverk &amp; tillst&#229;nd</h2>
+                    <div class="subtitle">Inspektioner, egenkontroll och f&#246;rb&#228;ttringsomr&#229;den</div>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <div class="key-point animate-on-scroll stagger-1">
+                    <h4>Kvalitetss&#228;kring</h4>
+                    <p>Vi beh&#246;ver bli b&#228;ttre och tydligare med att kommunicera vad vi menar med GK Restauranger till v&#229;r personal. S&#228;rskilt &#229;retruntpersonalen beh&#246;ver st&#246;rre trygghet i det de levererar.</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-2">
+                    <h4>Cateringprocesser</h4>
+                    <p>Organisationen kring catering beh&#246;ver bli tydligare med b&#228;ttre koll p&#229; alla delar. R&#228;cker Andreas tj&#228;nst till?</p>
+                </div>
+                <div class="key-point animate-on-scroll stagger-3">
+                    <h4>R&#229;varukontroll</h4>
+                    <p>Renodlingen av r&#229;varor/f&#246;rbrukningsmaterial &#228;r ett viktigt steg. Vi lyckas generellt n&#228;r vi fokuserar p&#229; det. Dr&#246;mm&#229;let &#228;r 32% rakt &#246;ver.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 8. AFFÄRSPLAN ===== -->
+        <div class="section animate-on-scroll" id="affarsplan">
+            <div class="section-header">
+                <div class="section-number">8</div>
+                <div class="section-title">
+                    <h2>Uppf&#246;ljning aff&#228;rsplan</h2>
+                    <div class="subtitle">Fokusomr&#229;den och &#229;tg&#228;rdsplan</div>
+                </div>
+            </div>
+
+            <div class="progress-container animate-on-scroll stagger-1">
+                <div class="progress-label">
+                    <span>Ekonomistyrning &amp; budgetuppf&#246;ljning</span>
+                    <span>60%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" data-target="60"></div>
+                </div>
+            </div>
+            <div class="progress-container animate-on-scroll stagger-2">
+                <div class="progress-label">
+                    <span>R&#229;varukostnad mot m&#229;l (32%)</span>
+                    <span>70%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" data-target="70"></div>
+                </div>
+            </div>
+            <div class="progress-container animate-on-scroll stagger-3">
+                <div class="progress-label">
+                    <span>Del&#228;garengagemang 20h/v i drift</span>
+                    <span>40%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" data-target="40"></div>
+                </div>
+            </div>
+            <div class="progress-container animate-on-scroll stagger-4">
+                <div class="progress-label">
+                    <span>Rekryteringspolicy &amp; processer</span>
+                    <span>25%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;" data-target="25"></div>
+                </div>
+            </div>
+
+            <div class="highlight-box animate-on-scroll" style="margin-top: 30px;">
+                <h3>&#197;tg&#228;rder fr&#228;m&#229;t</h3>
+                <ul>
+                    <li>Merf&#246;rs&#228;ljning p&#229; befintliga g&#228;ster &#8211; utbildning av personal i s&#228;ljbara &#8220;extraprodukter&#8221;</li>
+                    <li>B&#228;ttre anpassning av &#246;ppettider och arbetade timmar till n&#228;r g&#228;ster finns</li>
+                    <li>Ink&#246;p av r&#229;varor forts&#228;tter nagelfaras &#8211; produkter som inte kan r&#228;knas hem ska bort</li>
+                    <li>Budgetarbete 2026 ig&#229;ngsatt &#8211; f&#246;lja upp med &#229;terkommande m&#246;ten och diskussioner</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== 9. FRAMTIDSFRÅGOR ===== -->
+        <div class="section animate-on-scroll" id="framtid">
+            <div class="section-header">
+                <div class="section-number">9</div>
+                <div class="section-title">
+                    <h2>Framtidsfr&#229;gor</h2>
+                    <div class="subtitle">Strategiska fr&#229;gor f&#246;r styrelsens diskussion</div>
+                </div>
+            </div>
+
+            <div class="highlight-box animate-on-scroll">
+                <h3>Fr&#229;gor f&#246;r styrelsens diskussion</h3>
+                <ul>
+                    <li><strong>VVIK-fr&#229;gan:</strong> Vem ska vara ansvarig f&#246;r GK VVIK p&#229; l&#229;ng sikt? Hur l&#228;nge ska del&#228;garmandat g&#228;lla? Hur v&#228;nder vi den negativa trenden?</li>
+                    <li><strong>Personalstruktur:</strong> Hur bygger vi starkare team f&#246;r att klara framtida s&#228;songer? Beh&#246;ver vi en tydligare rekryteringspolicy med krav p&#229; bakgrund och referenser?</li>
+                    <li><strong>Cateringens framtid:</strong> R&#228;cker nuvarande organisation till? Samarbetet VVIK&#8211;VBY beh&#246;ver struktureras.</li>
+                    <li><strong>Navigator Scaleup:</strong> Hur tar vi n&#228;sta steg med VFAB-programmet och vad kan det ge oss?</li>
+                </ul>
+            </div>
+
+            <div class="goal-box animate-on-scroll">
+                <h3>VD:s sammanfattande reflektion</h3>
+                <p>Alla s&#228;songer har sina olikheter, men ocks&#229; likheter. &#197;rets sommar har inneburit utmaningar men ocks&#229; massor av skratt, utveckling av personer, stolthet &#246;ver att vara en del av GK Restauranger och en fantastisk k&#228;nsla av tillfredsst&#228;llelse. Utfallet ser ut att bli mycket b&#228;ttre f&#246;r 2025 &#228;n 2024 &#8211; resultatet har mer &#228;n f&#246;rdubblats trots l&#228;gre oms&#228;ttning. Nu handlar det om att forts&#228;tta bygga struktur och f&#246;lja upp.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <img src="https://raw.githubusercontent.com/nordsym/pitchdecks/refs/heads/main/guldkant-assets/Guldkant%20logga.svg" alt="Guldkant" class="footer-logo">
+        <h3>GK Restauranger AB</h3>
+        <p>VD-rapport Oktober 2025 &#8212; Styrelseunderlag</p>
+        <p class="confidential">Konfidentiellt &#8212; Endast f&#246;r styrelsens medlemmar</p>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // Progress bars
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.progress-fill');
+                    if (fill) {
+                        const target = fill.getAttribute('data-target');
+                        setTimeout(() => { fill.style.width = target + '%'; }, 300);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.progress-container').forEach(el => progressObserver.observe(el));
+
+        // Smooth scroll nav
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Active nav highlighting
+        const sections = document.querySelectorAll('.section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.pageYOffset >= s.offsetTop - 120) current = s.id;
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

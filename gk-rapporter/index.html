@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styrelseportal - GK Restauranger AB</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #E8C547;
+            --gold-dark: #B8941F;
+            --black: #1a1a1a;
+            --gray-dark: #2d2d2d;
+            --gray: #666;
+            --gray-light: #f0f0f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: #fafafa;
+            min-height: 100vh;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--gray-dark) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+            animation: shimmer 3s ease-in-out infinite;
+            background-size: 200% 100%;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-dark);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .report-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--gold);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .report-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+            border-left-color: var(--gold-light);
+        }
+
+        .report-card h3 {
+            font-size: 1.3rem;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+
+        .report-card .meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .report-card .meta-item {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .report-card .meta-item strong {
+            color: var(--gold-dark);
+        }
+
+        .report-card .summary {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .report-card .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge-latest {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state p { font-size: 1.1rem; }
+
+        .footer {
+            background: linear-gradient(135deg, var(--black) 0%, var(--gray-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 4px solid var(--gold);
+        }
+
+        .footer p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .report-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <img src="https://raw.githubusercontent.com/nordsym/pitchdecks/refs/heads/main/guldkant-assets/Guldkant%20logga.svg" alt="Guldkant" class="hero-logo">
+        <h1>Styrelseportal</h1>
+        <div class="subtitle">GK Restauranger AB</div>
+    </div>
+
+    <div class="container">
+
+        <div class="section-label">VD-rapporter</div>
+
+        <a href="rapporter/vd-rapport-okt-2025.html" class="report-card" style="animation-delay: 0.1s;">
+            <h3>VD-rapport Oktober 2025 <span class="badge badge-latest">Senaste</span></h3>
+            <div class="meta">
+                <div class="meta-item"><strong>Period:</strong> Jan &#8211; Okt 2025</div>
+                <div class="meta-item"><strong>Datum:</strong> 2025-10-28</div>
+                <div class="meta-item"><strong>F&#246;rfattare:</strong> Erik Hemmingsson</div>
+            </div>
+            <div class="summary">Guldkants 14:e s&#228;song. Oms&#228;ttning 39,6 Mkr (&#8722;11%). R&#246;relseresultat mer &#228;n f&#246;rdubblat till 3,9 Mkr (9,8% marginal). GK Resort stj&#228;rnan, VVIK kr&#228;ver &#229;tg&#228;rd.</div>
+        </a>
+
+        <!-- Kommande rapporter l&#228;ggs till h&#228;r -->
+        <!--
+        <a href="rapporter/vd-rapport-jan-2026.html" class="report-card" style="animation-delay: 0.2s;">
+            <h3>VD-rapport Januari 2026</h3>
+            <div class="meta">
+                <div class="meta-item"><strong>Period:</strong> Nov &#8211; Jan 2026</div>
+                <div class="meta-item"><strong>Datum:</strong> 2026-01-XX</div>
+            </div>
+            <div class="summary">Sammanfattning h&#228;r...</div>
+        </a>
+        -->
+
+    </div>
+
+    <div class="footer">
+        <p>Konfidentiellt &#8212; Endast f&#246;r styrelsens medlemmar</p>
+        <p style="margin-top: 10px;">GK Restauranger AB &#169; 2025</p>
+    </div>
+
+</body>
+</html>
